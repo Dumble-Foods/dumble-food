@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome To Dumble</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Georgia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    /* 🎨 Added Blur for Sidebar Overlay */
+    .menu-overlay {
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    /* 🎨 Improved Modal Styling */
+    .custom-modal {
+      display: none;
+      position: fixed;
+      z-index: 10001;
+      left: 0; top: 0; width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      align-items: center; justify-content: center;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      width: 85%;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+      border: 3px solid #e03c3c;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    #modal-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .modal-close {
+      position: absolute;
+      right: 15px; top: 10px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #999;
+    }
+    .modal-btn {
+      background-color: #e03c3c;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="side-menu" class="side-menu">
+    <button class="close-btn" onclick="toggleMenu()">×</button>
+    <div class="menu-header">
+      <img src="images/dumble.jpeg" alt="Dumble Logo" class="menu-logo">
+      <h3>Dumble Foods</h3>
+    </div>
+    <a href="index.html" onclick="toggleMenu()">
+        <i class="fas fa-home"></i> Home
+    </a>
+    <a href="javascript:void(0)" onclick="toggleMenu(); showOrderModal()">
+        <i class="fas fa-shopping-cart"></i> Order Now
+    </a>
+    <a href="feedback.html" onclick="toggleMenu()">
+        <i class="fas fa-star"></i> Feedback
+    </a>
+    <a href="tel:6294870535" onclick="toggleMenu()">
+        <i class="fas fa-phone"></i> Contact Us
+    </a>
+    <a href="#about-us-section" onclick="scrollToSection('about-us-section'); toggleMenu()">
+        <i class="fas fa-info-circle"></i> About Us
+    </a>
+  </div>
+
+  <div id="menu-overlay" class="menu-overlay" onclick="toggleMenu()"></div>
+
+  <header class="top-header">
+    <span id="menu-toggle" class="menu-icon" onclick="toggleMenu()">☰</span>
+    <div class="header-logo">
+      <img src="images/dumble.jpeg" alt="Dumble Logo"> 
+    </div>
+  </header>
+
+  <section class="slider">
+    <div class="slider-track">
+      <div class="slide"><img src="images/combo1.jpg" alt="Combo 1"></div>
+      <div class="slide"><img src="images/combo2.jpg" alt="Combo 2"></div>
+      <div class="slide"><img class="no-border" src="images/combo3.jpg" alt="Combo 3"></div>
+    </div>
+  </section>
+
+  <p class="below-slider-tag">Steamed With Love</p>
+
+  <section class="menu-section">
+    <h2>Explore Our Menu</h2> 
+    <div class="menu-grid">
+      <div class="menu-card"
+data-name="Veg Momos"
+data-price="60"
+data-image="images/veg.jpg">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/veg.jpg" alt="Veg Momos">
+            <h3>Veg Momos</h3>
+            <p>₹60</p>
+            <div class="quantity-container">
+
+  <button class="add-btn">Add</button>
+
+  <div class="quantity-box">
+
+    <button class="minus-btn">−</button>
+
+    <span class="quantity">1</span>
+
+    <button class="plus-btn">+</button>
+
+  </div>
+
+</div>
+          </div>
+          
+        </div>
+      </div>
+      <div class="menu-card"
+data-name="Paneer Momos"
+data-price="70"
+data-image="images/paneer.jpg">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/paneer.jpg" alt="Paneer Momos">
+            <h3>Paneer Momos</h3>
+            <p>₹70</p>
+            <div class="quantity-container">
+
+  <button class="add-btn">Add</button>
+
+  <div class="quantity-box">
+
+    <button class="minus-btn">−</button>
+
+    <span class="quantity">1</span>
+
+    <button class="plus-btn">+</button>
+
+  </div>
+
+</div>
+          </div>
+          
+        </div>
+      </div>
+      <div class="menu-card"
+data-name="Chicken Momos"
+data-price="80"
+data-image="images/chicken.jpg">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/chicken.jpg" alt="Chicken Momos">
+            <h3>Chicken Momos</h3>
+            <p>₹80</p>
+            <div class="quantity-container">
+
+  <button class="add-btn">Add</button>
+
+  <div class="quantity-box">
+
+    <button class="minus-btn">−</button>
+
+    <span class="quantity">1</span>
+
+    <button class="plus-btn">+</button>
+
+  </div>
+
+</div>
+          </div>
+          
+        </div>
+      </div>
+      <div class="menu-card"
+data-name="Veg Fried Momos"
+data-price="70"
+data-image="images/fried_veg.jpg">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/fried_veg.jpg" alt="Veg Fried Momos">
+            <h3>Veg Fried Momos</h3>
+            <p>₹70</p>
+            <div class="quantity-container">
+
+  <button class="add-btn">Add</button>
+
+  <div class="quantity-box">
+
+    <button class="minus-btn">−</button>
+
+    <span class="quantity">1</span>
+
+    <button class="plus-btn">+</button>
+
+  </div>
+
+</div>
+          </div>
+          
+        </div>
+      </div>
+      <div class="menu-card"
+data-name="Paneer Fried Momos"
+data-price="80"
+data-image="images/fried_paneer.jpg">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/fried_paneer.jpg" alt="Paneer Fried Momos">
+            <h3>Paneer Fried Momos</h3>
+            <p>₹80</p>
+            <div class="quantity-container">
+
+  <button class="add-btn">Add</button>
+
+  <div class="quantity-box">
+
+    <button class="minus-btn">−</button>
+
+    <span class="quantity">1</span>
+
+    <button class="plus-btn">+</button>
+
+  </div>
+
+</div>
+          </div>
+          <div class="card-back">
+            <h4>Ingredients:</h4>
+            <ul><li>Our delicious Paneer Momos</li><li>Golden fried texture</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card"
+data-name="Chicken Fried Momos"
+data-price="90"
+data-image="images/fried_chicken.jpg">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/fried_chicken.jpg" alt="Chicken Fried Momos">
+            <h3>Chicken Fried Momos</h3>
+            <p>₹90</p>
+            <div class="quantity-container">
+
+  <button class="add-btn">Add</button>
+
+  <div class="quantity-box">
+
+    <button class="minus-btn">−</button>
+
+    <span class="quantity">1</span>
+
+    <button class="plus-btn">+</button>
+
+  </div>
+
+</div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="about-us" id="about-us-section">
+    <div class="about-box">
+      <img src="images/dumble.jpeg" alt="Logo" class="about-logo">
+      <p><span>Dumble</span> serves freshly steamed momos every day with hygiene, heart, and spice. Whether you crave veg, chicken, or paneer — we have it all.</p>
+    </div>
+  </section>
+
+  <section class="location-hours">
+    <h2>Find Us & Hours</h2>
+    <div class="info-box">
+        <p><strong>📍 Location:</strong> Govindpuri Service Road, Kalkaji, New Delhi (Opposite Datta Electrics)</p>
+        <p><strong>⏰ Hours:</strong> Mon - Sun: 4:00 PM - 10:30 PM</p>
+    </div>
+    <div class="map-container" style="width: 100%; overflow: hidden; border-radius: 15px; border: 2px solid #e03c3c;">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d876.1130635489727!2d77.26139!3d28.537247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDMyJzE0LjEiTiA3N8KwMTUnNDEuMCJF!5e0!3m2!1sen!2sin!4v1715644000000!5m2!1sen!2sin" 
+        width="100%" 
+        height="300" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+  </section>
+
+  <div id="custom-message-modal" class="custom-modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeCustomMessage()">×</span>
+      <p id="modal-text"></p>
+      <div id="modal-footer"></div>
+    </div>
+  </div>
+  
+  <div class="legal-footer">
+    <p>
+      <a href="javascript:void(0)" onclick="showCustomMessage('<b>Privacy Policy</b><br><br>We value your privacy. Your phone number is only used to verify your feedback and prevent duplicate discount claims. We never share your data or send spam.')">Privacy Policy</a>
+      |
+      <a href="javascript:void(0)" onclick="showCustomMessage('<b>Terms of Service</b><br><br>Discounts are valid for 7 days from the date of issue. Please show your code at the stall before payment to redeem your offer.')">Terms of Service</a>
+      |
+      <a href="javascript:void(0)" onclick="showCustomMessage('<b>Disclaimer</b><br><br>The ₹10 discount is applicable once per week on a minimum order of ₹60. Offers cannot be combined with existing combos.')">Disclaimer</a>
+    </p>
+    <p style="font-size: 0.85rem; color: #fff; margin-top: 8px;">
+      FSSAI Registered | Registration No:<br>
+      <span style="margin-top: 4px; display: inline-block;">
+        <strong>23325010003689</strong> 
+      </span>
+    </p>
+    <p>© 2024 Dumble Foods. All rights reserved.</p>
+  </div>
+  <div id="cart-bar" class="cart-bar"
+onclick="window.location.href='cart.html'">
+
+  <span class="cart-left">
+    🛒 View Cart
+  </span>
+
+  <span class="cart-right">
+    <span id="cart-count">0 items</span>
+    →
+  </span>
+
+</div>
+  <script>
+    function toggleMenu() {
+        const menu = document.getElementById('side-menu');
+        const overlay = document.getElementById('menu-overlay');
+        const isOpen = menu.classList.toggle('open');
+        overlay.classList.toggle('active', isOpen);
+        
+        // Locks scroll to make blur feel premium
+        document.body.style.overflow = isOpen ? 'hidden' : 'auto';
+    }
+
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showCustomMessage(message) {
+        document.getElementById('modal-footer').innerHTML = '';
+        document.getElementById('modal-text').innerHTML = message;
+        document.getElementById('custom-message-modal').style.display = 'flex';
+        document.body.style.overflow = 'hidden'; 
+    }
+
+    function showOrderModal() {
+        document.getElementById('modal-text').innerHTML = "<b>Hungry for Momos?</b><br><br>Our online ordering is under development, but you can call us directly to place your order and pick it up hot!";
+        document.getElementById('modal-footer').innerHTML = '<a href="tel:6294870535" class="modal-btn"><i class="fas fa-phone"></i> Call Us Now</a>';
+        document.getElementById('custom-message-modal').style.display = 'flex';
+        document.body.style.overflow = 'hidden'; 
+    }
+
+    function closeCustomMessage() {
+        document.getElementById('custom-message-modal').style.display = 'none';
+        document.body.style.overflow = 'auto'; 
+    }
+    
+    window.onclick = function(event) {
+      if (event.target == document.getElementById('custom-message-modal')) closeCustomMessage();
+      // Ensure clicking overlay also closes the menu
+      if (event.target == document.getElementById('menu-overlay')) toggleMenu();
+    }
+    /* ===== CART SYSTEM ===== */
+
+const cartBar = document.getElementById('cart-bar');
+
+const cartCount = document.getElementById('cart-count');
+
+let cart =
+JSON.parse(localStorage.getItem('cart')) || [];
+
+let totalItems = 0;
+
+cart.forEach(item => {
+
+  totalItems += item.quantity;
+
+});
+
+const quantityContainers =
+document.querySelectorAll('.quantity-container');
+/* SHOW FLOATING CART IF ITEMS EXIST */
+
+if(totalItems > 0){
+
+  cartBar.style.display = 'flex';
+
+  cartCount.innerText =
+  `${totalItems} item${totalItems > 1 ? 's' : ''}`;
+
+}
+
+quantityContainers.forEach(container => {
+
+  const addBtn =
+  container.querySelector('.add-btn');
+
+  const quantityBox =
+  container.querySelector('.quantity-box');
+
+  const minusBtn =
+  container.querySelector('.minus-btn');
+
+  const plusBtn =
+  container.querySelector('.plus-btn');
+
+  const quantityText =
+  container.querySelector('.quantity');
+
+  let quantity = 1;
+
+  const menuCard =
+container.closest('.menu-card');
+
+const itemName =
+menuCard.dataset.name;
+
+const existingItem =
+cart.find(item => item.name === itemName);
+
+if(existingItem){
+
+  quantity =
+  existingItem.quantity;
+
+  addBtn.style.display = 'none';
+
+  quantityBox.style.display = 'flex';
+
+  quantityText.innerText = quantity;
+}
+  // ADD
+
+  addBtn.addEventListener('click', () => {
+
+    addBtn.style.display = 'none';
+
+    quantityBox.style.display = 'flex';
+
+    cartBar.style.display = 'flex';
+
+    quantity = 1;
+    const menuCard =
+container.closest('.menu-card');
+
+const itemName =
+menuCard.dataset.name;
+
+const itemPrice =
+menuCard.dataset.price;
+
+const itemImage =
+menuCard.dataset.image;
+
+let cart =
+JSON.parse(localStorage.getItem('cart')) || [];
+
+const existingItem =
+cart.find(item => item.name === itemName);
+
+if(existingItem){
+
+  existingItem.quantity += 1;
+
+} else {
+
+  cart.push({
+
+    name: itemName,
+
+    price: itemPrice,
+
+    image: itemImage,
+
+    quantity: 1
+
+  });
+
+}
+
+localStorage.setItem('cart',
+JSON.stringify(cart));
+
+    quantityText.innerText = quantity;
+
+    totalItems++;
+
+    cartCount.innerText =
+    `${totalItems} item${totalItems > 1 ? 's' : ''}`;
+
+  });
+
+  // PLUS
+
+  plusBtn.addEventListener('click', () => {
+
+    quantity++;
+    const menuCard =
+container.closest('.menu-card');
+
+const itemName =
+menuCard.dataset.name;
+
+let cart =
+JSON.parse(localStorage.getItem('cart')) || [];
+
+const existingItem =
+cart.find(item => item.name === itemName);
+
+if(existingItem){
+
+  existingItem.quantity += 1;
+
+}
+
+localStorage.setItem('cart',
+JSON.stringify(cart));
+
+    quantityText.innerText = quantity;
+
+    totalItems++;
+
+    cartCount.innerText =
+    `${totalItems} item${totalItems > 1 ? 's' : ''}`;
+
+  });
+
+  // MINUS
+
+  minusBtn.addEventListener('click', () => {
+
+    quantity--;
+
+    const menuCard =
+container.closest('.menu-card');
+
+const itemName =
+menuCard.dataset.name;
+
+let cart =
+JSON.parse(localStorage.getItem('cart')) || [];
+
+const existingItem =
+cart.find(item => item.name === itemName);
+
+if(existingItem){
+
+  existingItem.quantity -= 1;
+
+  if(existingItem.quantity <= 0){
+
+    cart =
+    cart.filter(item =>
+    item.name !== itemName);
+
+  }
+
+}
+
+localStorage.setItem('cart',
+JSON.stringify(cart));
+
+    totalItems--;
+
+    cartCount.innerText =
+    `${totalItems} item${totalItems > 1 ? 's' : ''}`;
+
+    if(quantity <= 0){
+
+      quantityBox.style.display = 'none';
+
+      addBtn.style.display = 'flex';
+
+      const activeBoxes =
+      document.querySelectorAll('.quantity-box');
+
+      let anyActive = false;
+
+      activeBoxes.forEach(box => {
+
+        if(box.style.display === 'flex'){
+
+          anyActive = true;
+
+        }
+
+      });
+
+      if(!anyActive){
+
+        cartBar.style.display = 'none';
+
+        cartCount.innerText = '0 items';
+
+      }
+
+    } else {
+
+      quantityText.innerText = quantity;
+
+    }
+
+  });
+
+});
+
+/* ===== ACTIVE ORDER ===== */
+
+window.addEventListener('DOMContentLoaded', () => {
+
+  const activeOrder =
+  JSON.parse(localStorage.getItem('activeOrder'));
+
+  const orderPill =
+  document.getElementById('active-order-pill');
+
+  if(activeOrder){
+
+    document.getElementById('active-order-code')
+    .innerText = activeOrder.code;
+
+    document.getElementById('popup-order-code')
+    .innerText = activeOrder.code;
+
+    orderPill.style.display = 'flex';
+
+  }
+
+  /* OPEN POPUP */
+
+  orderPill.addEventListener('click', () => {
+
+    document.getElementById('order-status-popup')
+    .style.display = 'flex';
+
+  });
+
+  /* CLOSE POPUP */
+
+  document.getElementById('order-status-popup')
+  .addEventListener('click', () => {
+
+    document.getElementById('order-status-popup')
+    .style.display = 'none';
+
+  });
+
+});
+  </script>
+  <div id="active-order-pill"
+class="active-order-pill">
+
+  🟢 Order #<span id="active-order-code"></span>
+
+</div>
+
+<div id="order-status-popup"
+class="order-status-popup">
+
+  <div class="status-card">
+
+    <h3>
+      Order #<span id="popup-order-code"></span>
+    </h3>
+
+    <p>
+      Preparing your food 🍜
+    </p>
+
+  </div>
+
+</div>
+
+</div>
+</body>
+</html>

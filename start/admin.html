@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Dashboard</title>
+
+  <link rel="stylesheet"
+  href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+  rel="stylesheet">
+
+</head>
+
+<body class="admin-body">
+
+  <div class="admin-header">
+
+    <h1>
+      Live Orders
+    </h1>
+
+  </div>
+
+  <!-- TABS -->
+
+<div class="admin-tabs">
+
+  <button class="tab-btn active"
+  onclick="showTab('orders-tab', this)">
+
+    Orders
+<span id="orders-count"
+class="tab-count">
+
+  0
+
+</span>
+
+  </button>
+
+  <button class="tab-btn"
+  onclick="showTab('preparing-tab', this)">
+
+    Preparing
+
+  </button>
+
+  <button class="tab-btn"
+  onclick="showTab('ready-tab', this)">
+
+    Ready
+
+  </button>
+
+</div>
+
+<!-- ORDERS -->
+
+<div id="orders-tab"
+class="tab-content active-tab">
+
+  <div id="new-orders">
+
+  </div>
+
+</div>
+
+<!-- PREPARING -->
+
+<div id="preparing-tab"
+class="tab-content">
+
+  <div id="preparing-orders">
+
+  </div>
+
+</div>
+
+<!-- READY -->
+
+<div id="ready-tab"
+class="tab-content">
+
+  <div id="ready-orders">
+
+  </div>
+
+</div>
+
+  
+  <script type="module">
+
+    import {
+
+      initializeApp
+
+    }
+
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import {
+
+      getFirestore,
+      collection,
+      onSnapshot,
+      query,
+      orderBy
+
+    }
+
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // FIREBASE CONFIG
+
+    const firebaseConfig = {
+
+      apiKey: "AIzaSyDDiqW8kMJcWb9mWmQMLY7NySF8X1ALun4",
+
+      authDomain: "dumble-foods.firebaseapp.com",
+
+      projectId: "dumble-foods",
+
+      storageBucket: "dumble-foods.firebasestorage.app",
+
+      messagingSenderId: "808878286575",
+
+      appId: "1:808878286575:web:8d9b740a3f7dca81ce5d1a",
+
+      measurementId: "G-5GBDL300M7"
+
+    };
+
+    // INITIALIZE FIREBASE
+
+    const app =
+    initializeApp(firebaseConfig);
+
+    const db =
+    getFirestore(app);
+
+    // GET CONTAINER
+/* CONTAINERS */
+
+const newOrders =
+document.getElementById('new-orders');
+
+const preparingOrders =
+document.getElementById('preparing-orders');
+
+const readyOrders =
+document.getElementById('ready-orders');
+
+/* REALTIME ORDERS */
+
+const q =
+query(
+
+  collection(db, "orders"),
+
+  orderBy("createdAt", "asc")
+
+);
+
+onSnapshot(q, (snapshot) => {
+
+  newOrders.innerHTML = '';
+  let newOrderCount = 0;
+
+  preparingOrders.innerHTML = '';
+
+  readyOrders.innerHTML = '';
+
+  snapshot.forEach((docSnap) => {
+
+    const order =
+    docSnap.data();
+
+    const docId =
+    docSnap.id;
+
+    let itemsHTML = '';
+
+    order.items.forEach((item) => {
+
+      itemsHTML += `
+
+        <div class="admin-item">
+
+          <span>
+
+            ${item.name}
+            × ${item.quantity}
+
+          </span>
+
+          <span>
+
+            ₹${item.price * item.quantity}
+
+          </span>
+
+        </div>
+
+      `;
+
+    });
+    
+    
+    const orderCard = `
+
+      <div class="admin-order-card">
+
+        <div class="order-top">
+
+  <h2>
+    Order #${order.orderCode}
+  </h2>
+
+  <span class="order-time">
+
+    ${new Date(
+      order.createdAt.seconds * 1000
+    ).toLocaleTimeString([], {
+
+      hour: '2-digit',
+      minute: '2-digit'
+
+    })}
+
+  </span>
+
+</div>
+        ${itemsHTML}
+
+        <div class="admin-total">
+
+          ₹${order.total}
+
+        </div>
+
+        <div class="admin-buttons">
+
+  ${order.status === "New"
+
+    ?
+
+    `
+
+    <button
+    onclick="moveToPreparing('${docId}')">
+
+      Accept
+
+    </button>
+
+    <button
+    onclick="rejectOrder('${docId}')">
+
+      Reject
+
+    </button>
+
+    `
+
+    :
+
+    order.status === "Preparing"
+
+    ?
+
+    `
+
+    <button
+    onclick="moveToReady('${docId}')">
+
+      Ready
+
+    </button>
+
+    `
+
+    :
+
+    ''
+
+  }
+
+</div>
+      </div>
+
+    `;
+
+    if(order.status === "New"){
+
+  newOrderCount++;
+
+  newOrders.insertAdjacentHTML(
+    'afterbegin',
+    orderCard
+  );
+
+}
+    else if(order.status === "Preparing"){
+
+      preparingOrders.insertAdjacentHTML(
+'beforeend',
+orderCard
+);
+    }
+
+    else if(order.status === "Ready"){
+
+      readyOrders.insertAdjacentHTML(
+'afterbegin',
+orderCard
+);
+    }
+
+  });
+  document.getElementById('orders-count')
+.innerText =
+
+newOrderCount > 0
+
+? newOrderCount
+
+: '';
+
+});
+
+import {
+
+  doc,
+  updateDoc
+
+}
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* MOVE TO PREPARING */
+
+window.moveToPreparing =
+async function(id){
+
+  await updateDoc(
+
+    doc(db, "orders", id),
+
+    {
+
+      status: "Preparing"
+
+    }
+
+  );
+
+};
+
+/* MOVE TO READY */
+
+window.moveToReady =
+async function(id){
+
+  await updateDoc(
+
+    doc(db, "orders", id),
+
+    {
+
+      status: "Ready"
+
+    }
+
+  );
+
+};
+
+
+/* REJECT ORDER */
+
+window.rejectOrder =
+async function(id){
+
+  await updateDoc(
+
+    doc(db, "orders", id),
+
+    {
+
+      status: "Rejected"
+
+    }
+
+  );
+
+};
+/* TAB SWITCHING */
+
+window.showTab =
+function(tabId, button){
+
+  document.querySelectorAll('.tab-content')
+  .forEach((tab) => {
+
+    tab.classList.remove('active-tab');
+
+  });
+
+  document.getElementById(tabId)
+  .classList.add('active-tab');
+
+  document.querySelectorAll('.tab-btn')
+  .forEach((btn) => {
+
+    btn.classList.remove('active');
+
+  });
+
+  button.classList.add('active');
+
+};
+  </script>
+
+</body>
+
+</html>
